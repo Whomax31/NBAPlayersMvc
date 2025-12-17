@@ -1,0 +1,23 @@
+﻿@model NBAPlayersMvc.Models.Player
+
+@{
+    ViewData["Title"] = "Видалити гравця";
+}
+
+<h2>Видалити гравця</h2>
+
+<h4>Ви дійсно бажаєте видалити цього гравця?</h4>
+
+<div class="mb-3">
+    <p><strong>Ім'я:</strong> @Model.Name</p>
+    <p><strong>Команда:</strong> @Model.Team</p>
+    <p><strong>Позиція:</strong> @Model.Position</p>
+    <p><strong>Вік:</strong> @Model.Age</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>
