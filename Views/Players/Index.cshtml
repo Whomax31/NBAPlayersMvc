@@ -1,0 +1,101 @@
+﻿@model IEnumerable<NBAPlayersMvc.Models.Player>
+
+@{
+    ViewData["Title"] = "Гравці НБА";
+}
+
+<style>
+    .players-container {
+        max-width: 100%;
+    }
+</style>
+
+<div class="players-container">
+
+    <h2 class="mb-3">Список гравців НБА</h2>
+
+    <form method="get" class="row g-3 mb-3">
+        <div class="col-md-3">
+            <input type="text"
+                   name="team"
+                   value="@ViewBag.Team"
+                   class="form-control"
+                   placeholder="Фільтр за командою" />
+        </div>
+
+        <div class="col-md-3">
+            <input type="text"
+                   name="position"
+                   value="@ViewBag.Position"
+                   class="form-control"
+                   placeholder="Фільтр за позицією" />
+        </div>
+
+        <div class="col-md-3">
+            <select name="sortOrder" class="form-select">
+                <option value="">Сортування за ім’ям (A–Z)</option>
+                <option value="name_desc" selected="@(ViewBag.SortOrder == "name_desc")">
+                    Ім’я (Z–A)
+                </option>
+                <option value="age_asc" selected="@(ViewBag.SortOrder == "age_asc")">
+                    Вік ↑
+                </option>
+                <option value="age_desc" selected="@(ViewBag.SortOrder == "age_desc")">
+                    Вік ↓
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-3 d-flex">
+            <button type="submit" class="btn btn-primary me-2">
+                Застосувати
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                Скинути
+            </a>
+        </div>
+    </form>
+
+    <a asp-action="Create" class="btn btn-success mb-3">
+        Додати гравця
+    </a>
+
+    <div style="max-height: 450px; overflow-y: auto;">
+        <table class="table table-bordered table-hover w-100">
+            <thead class="table-light">
+                <tr>
+                    <th>Ім'я</th>
+                    <th>Команда</th>
+                    <th>Позиція</th>
+                    <th>Вік</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var player in Model)
+                {
+                    <tr>
+                        <td>@player.Name</td>
+                        <td>@player.Team?.Name</td>
+                        <td><strong>@player.Position?.Name</strong></td>
+                        <td>@player.Age</td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@player.Id"
+                               class="btn btn-sm btn-outline-primary me-1">
+                                Редагувати
+                            </a>
+                            <a asp-action="Delete"
+                               asp-route-id="@player.Id"
+                               class="btn btn-sm btn-outline-danger">
+                                Видалити
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+

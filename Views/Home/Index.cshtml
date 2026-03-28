@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="text-center mt-5 mb-5">
+    <h1 class="display-4 fw-bold">Інформаційний сайт про гравців та команди НБА</h1>
+    <p class="lead mt-3">
+        Вебзастосунок призначений для перегляду, пошуку, фільтрації, сортування та керування
+        інформацією про гравців, команди та ігрові позиції Національної баскетбольної асоціації.
+    </p>
+</div>
+
+<div class="row text-center mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Гравці НБА</h4>
+                <p class="card-text">
+                    Перегляд списку гравців, фільтрація за командою та позицією, сортування за ім’ям і віком,
+                    а також додавання, редагування й видалення записів.
+                </p>
+                <a asp-controller="Players" asp-action="Index" class="btn btn-primary">
+    Перейти до гравців
+</a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Команди НБА</h4>
+                <p class="card-text">
+                    Перегляд переліку команд НБА та кількості гравців, які належать до кожної з них.
+                </p>
+                <a asp-controller="Teams" asp-action="Index" class="btn btn-primary">
+    Перейти до команд
+</a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Позиції НБА</h4>
+                <p class="card-text">
+                    Перегляд основних ігрових позицій та кількості гравців, які займають кожну позицію.
+                </p>
+                <a asp-controller="Positions" asp-action="Index" class="btn btn-primary">
+    Перейти до позицій
+</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-5">
+    <h3>Основні можливості вебзастосунку</h3>
+    <ul class="mt-3">
+        <li>збереження та відображення інформації про гравців НБА у базі даних;</li>
+        <li>робота з командами та ігровими позиціями;</li>
+        <li>пошук, фільтрація та сортування даних;</li>
+        <li>додавання, редагування та видалення записів;</li>
+        <li>використання технологій ASP.NET Core MVC, Entity Framework Core та SQLite.</li>
+    </ul>
+</div>

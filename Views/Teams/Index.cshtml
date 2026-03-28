@@ -1,0 +1,25 @@
+@model IEnumerable<NBAPlayersMvc.Models.Team>
+
+@{
+    ViewData["Title"] = "Команди НБА";
+}
+
+<h2 class="mb-3">Команди НБА</h2>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Назва команди</th>
+            <th>Кількість гравців</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var team in Model)
+        {
+            <tr>
+                <td>@team.Name</td>
+                <td>@team.Players.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
